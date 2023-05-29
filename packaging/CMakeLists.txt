@@ -1,12 +1,13 @@
 cmake_minimum_required(VERSION 2.8.11)
 
+project(Kodos)
 
 set(CPACK_PACKAGE_NAME "kodos")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "* kodos is a regex debugger.")
 set(CPACK_PACKAGE_VENDOR "Johannes Maier")
-set(CPACK_PACKAGE_VERSION "2.4.9-2")
+set(CPACK_PACKAGE_VERSION "2.6.0-1")
 set(SYSTEM_ARCH "all")
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "python")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "python3")
 set(CPACK_GENERATOR "DEB")
 set(PACKAGE_OS "linux")
 execute_process(COMMAND ${CMAKE_CURRENT_LIST_DIR}/get-os.sh OUTPUT_VARIABLE CPACK_DEBIAN_REVISON)

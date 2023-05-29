@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 from kodos.version import VERSION
-from distutils.core import setup
-from distutils.command.build_py import build_py as _build_py
+from setuptools import setup
+from setuptools.command.build_ext import build_ext
 import os
 import sys
 from glob import glob
@@ -27,10 +27,10 @@ IMAGES_DIR = os.path.join(libpath, "images")
 SCREENSHOTS_DIR = os.path.join(libpath, "screenshots")
 TRANSLATIONS_DIR = os.path.join(libpath, "translations")
 
-class build_py(_build_py):
+class Build(build_ext):
   def run(self):
     subprocess.check_call(['make'])
-    _build_py.run(self)
+    build_ext.run(self)
 
 setup(name="kodos",
       version=VERSION,
@@ -38,7 +38,9 @@ setup(name="kodos",
       author="Phil Schwartz",
       author_email="phil_schwartz@users.sourceforge.net",
       url="http://kodos.sourceforge.net",
-      scripts=['bin/kodos'],
+      entry_points={
+           'gui_scripts': ['kodos = kodos.py']
+     },
       packages=['kodos'],
       data_files=[(HELP_DIR, glob(os.path.join("help", "*.*ml"))),
                   (HELP_PY_DIR, glob(os.path.join("help", "python", "*.html"))),
@@ -50,5 +52,5 @@ setup(name="kodos",
       long_description="""
       Kodos is a visual regular expression editor and debugger.
       """,
-      cmdclass={'build_py': build_py},
+      cmdclass={'build_ext': Build},
       )
