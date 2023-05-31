@@ -3,3 +3,5 @@
 /MANIFEST
 /dist
 /build
+/build_installer/
+/dist_installer/
