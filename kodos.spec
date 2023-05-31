@@ -5,7 +5,7 @@ block_cipher = None
 
 
 a = Analysis(
-    ['kodos.py'],
+    ['/home/jo/localgit/kodos/kodos.py'],
     pathex=[],
     binaries=[],
     datas=[],
