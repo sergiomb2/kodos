@@ -15,3 +15,4 @@ A single binary can be built with:
 
 pyinstaller --onefile kodos.py
 
+You can download prebuild egcas images [here](https://github.com/majojoe/kodos/releases/download/v2.6.0-1/kodos-2.6.0-1-ubuntu-jammy_amd64.deb)
