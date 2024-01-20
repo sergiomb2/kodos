@@ -1,16 +1,16 @@
 Name:           kodos
-Version:        2.6.0
+Version:        2.6.2
 Release:        1%{?dist}
 Summary:        Visual regular expression editor
 
 Group:          Development/Tools
-# No version specified.
-License:        GPL+
+License:        GPL-2.0-or-later
 URL:            http://kodos.sourceforge.net/
 Source0:        https://github.com/sergiomb2/kodos/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires:  python3-setuptools
 BuildRequires:  desktop-file-utils
 BuildRequires:  python3-qt5-devel
 
@@ -24,10 +24,8 @@ Kodos is a visual regular expression editor and debugger written in Python.
 %prep
 %setup -q
 
-
 %build
 %py3_build
-
 
 %install
 %py3_install
@@ -42,15 +40,25 @@ desktop-file-install --dir %{buildroot}%{_datadir}/applications \
 %files
 %doc CHANGELOG.txt
 %license LICENSE.txt
-%{_bindir}/*
+%{_bindir}/kodos
 %{_datadir}/kodos
-%{python3_sitelib}/*
-%{_datadir}/applications/*
-%{_datadir}/pixmaps/*
+%{python3_sitelib}/kodos
+%{python3_sitelib}/kodos-*.egg-info
+%{_datadir}/applications/kodos.desktop
+%{_datadir}/pixmaps/kodos_icon.png
 
 
 %changelog
-* Sun Dec 27 2020 Sérgio Basto <sergio@serjux.com> - 2.6.0-1
+* Sat Jan 20 2024 Sérgio Basto <sergio@serjux.com> - 2.6.2-1
+- Update kodos to 2.6.2
+
+* Tue Jan 09 2024 Sérgio Basto <sergio@serjux.com> - 2.6.1-1
+- Update kodos to 2.6.1
+
+* Mon Mar 22 2021 Sérgio Basto <sergio@serjux.com> - 2.6.0-1
+- Migrated to PyQt5
+
+* Sun Dec 27 2020 Sérgio Basto <sergio@serjux.com> - 2.6.0-0
 - Update to 2.6.0 qt5
 
 * Fri Dec 25 2020 Sérgio Basto <sergio@serjux.com> - 2.5.2-1
@@ -61,6 +69,9 @@ desktop-file-install --dir %{buildroot}%{_datadir}/applications \
 
 * Sun Jun 24 2018 Sérgio Basto <sergio@serjux.com> - 2.5.0-1
 - Unofficial Kodos 2.5.0 but with pyqt4
+
+* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.4.9-20
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
 
 * Tue Jul 19 2016 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.4.9-19
 - https://fedoraproject.org/wiki/Changes/Automatic_Provides_for_Python_RPM_Packages
