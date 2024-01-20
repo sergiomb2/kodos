@@ -6,6 +6,7 @@ Copyright: 2002-2006 Phil Schwartz <phil_schwartz AT users DOT sourceforge DOT n
            2010 Felipe Prenholato (chronos[sc]) <philipe DOT rp AT gmail DOT com>
            2012 Justus Winter (teythoon) <4winter At informatik DOT uni-hamburg DOT de>
            2013 Per H. (phobie) <kodos DOT phobie AT safersignup DOT com>
+           2020 Sérgio Basto (sergiomb2) <sergiomb AT users DOT sourceforge DOT net>
 License: GPL-2+
  See LICENSE.txt
 
