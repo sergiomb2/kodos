@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 from kodos.version import VERSION
-from distutils.core import setup
-from distutils.command.build_py import build_py as _build_py
+from setuptools import setup
+from setuptools.command.build_py import build_py as _build_py
 import os
 import sys
 from glob import glob
