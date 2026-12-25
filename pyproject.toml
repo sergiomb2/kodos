@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kodos"
+version = "2.6.3"
+description = "Kodos is a visual regular expression editor"
+authors = [
+    { name = "Phil Schwartz", email = "phil_schwartz@users.sourceforge.net" }
+]
+license = "GPL-2.0-or-later"
+readme = { text = "Kodos is a visual regular expression editor and debugger.", content-type = "text/plain" }
+urls = { Homepage = "http://kodos.sourceforge.net" }
+
+[tool.setuptools]
+packages = ["kodos"]
+script-files = ["bin/kodos"]
+include-package-data = false
+
+[tool.setuptools.data-files]
+"share/kodos/help" = ["help/*.html", "help/*.xml"]
+"share/kodos/help/python" = ["help/python/*.html"]
+"share/kodos/images" = ["images/*.png"]
+"share/kodos/screenshots" = ["screenshots/*.png"]
+"share/kodos/translations" = ["translations/*"]

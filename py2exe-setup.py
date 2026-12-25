@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from modules.version import VERSION
+from importlib.metadata import version
 from distutils.core import setup
 #from distutils.sysconfig import get_python_lib
 import os
@@ -36,7 +36,7 @@ TRANSLATIONS_DIR = os.path.join(libpath, "translations")
 #########################################################################
 
 setup(name="kodos",
-      version=VERSION,
+      version=version("kodos"),
       description="Kodos is a visual regular expression editor",
       author="Phil Schwartz",
       author_email="phil_schwartz@users.sourceforge.net",

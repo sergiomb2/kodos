@@ -3,12 +3,12 @@
 
 from PyQt5.QtWidgets import QDialog
 from . import aboutBA
-from . import version
+from importlib.metadata import version
 
 
 class About(QDialog, aboutBA.Ui_AboutBA):
     def __init__(self):
         super(About, self).__init__()
         self.setupUi(self)
-        self.versionLabel.setText(version.VERSION)
+        self.versionLabel.setText(version("kodos"))
 

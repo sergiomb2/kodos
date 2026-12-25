@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from kodos.version import VERSION
 from setuptools import setup
 from setuptools.command.build_py import build_py as _build_py
 import os
@@ -33,7 +32,7 @@ class build_py(_build_py):
     _build_py.run(self)
 
 setup(name="kodos",
-      version=VERSION,
+      version="2.6.3",
       description="Kodos is a visual regular expression editor",
       author="Phil Schwartz",
       author_email="phil_schwartz@users.sourceforge.net",

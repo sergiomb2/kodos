@@ -1,5 +1,5 @@
 Name:           kodos
-Version:        2.6.2
+Version:        2.6.3
 Release:        1%{?dist}
 Summary:        Visual regular expression editor
 
@@ -23,12 +23,17 @@ Kodos is a visual regular expression editor and debugger written in Python.
 
 %prep
 %setup -q
+%generate_buildrequires
+%pyproject_buildrequires -p
 
 %build
-%py3_build
+%make_build
+
+%pyproject_wheel
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files kodos
 
 rm -f %{buildroot}%{python3_sitelib}/kodos/py2exe*
 mkdir -p -m 0755 %{buildroot}%{_datadir}/pixmaps
@@ -37,18 +42,22 @@ desktop-file-install --dir %{buildroot}%{_datadir}/applications \
     kodos.desktop
 
 
-%files
+%files -f %{pyproject_files}
 %doc CHANGELOG.txt
 %license LICENSE.txt
 %{_bindir}/kodos
 %{_datadir}/kodos
-%{python3_sitelib}/kodos
-%{python3_sitelib}/kodos-*.egg-info
 %{_datadir}/applications/kodos.desktop
 %{_datadir}/pixmaps/kodos_icon.png
 
 
 %changelog
+* Fri Dec 25 2026 Sérgio Basto <sergio@serjux.com> - 2.6.3-1
+- Update kodos to 2.6.3
+
+* Thu Dec 17 2026 Sérgio Basto <sergio@serjux.com> - 2.6.2-2
+- Rebuild for Fedora 45
+
 * Sat Jan 20 2024 Sérgio Basto <sergio@serjux.com> - 2.6.2-1
 - Update kodos to 2.6.2
 
