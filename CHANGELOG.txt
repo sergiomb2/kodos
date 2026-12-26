@@ -1,5 +1,18 @@
 Kodos ChangeLog
 
+2.6.3
+====
+*) Migrated from setup.py to pyproject.toml, as required by modern Python packaging standards.
+
+2.6.2
+====
+*) Packaging improvements and general maintenance, including Python compatibility and build-system updates.
+*) Expanded documentation, including build instructions and additional project information.
+
+2.6.1
+====
+*) Bug fixes and improvements.
+
 2.6.0
 =====
 *) Migrated to PyQt5
