@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #  about.py: -*- Python -*-  DESCRIPTIVE TEXT.
 
-from PyQt5.QtWidgets import QDialog
+from PyQt6.QtWidgets import QDialog
 from . import aboutBA
 from importlib.metadata import version
 

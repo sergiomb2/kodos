@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from PyQt5.QtCore import pyqtSignal
-from PyQt5.QtWidgets import QDialog, QMessageBox
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtWidgets import QDialog, QMessageBox
 from . import urlDialogBA
 from . import help
 import urllib.request

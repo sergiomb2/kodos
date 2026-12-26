@@ -1,5 +1,5 @@
 Name:           kodos
-Version:        2.6.3
+Version:        2.7.0
 Release:        1%{?dist}
 Summary:        Visual regular expression editor
 
@@ -12,9 +12,10 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  desktop-file-utils
-BuildRequires:  python3-qt5-devel
+BuildRequires:  python3-pyqt6-devel
+BuildRequires:  qt6-qtbase-devel
 
-Requires:       python3-qt5
+Requires:       python3-pyqt6
 
 
 %description
@@ -52,6 +53,9 @@ desktop-file-install --dir %{buildroot}%{_datadir}/applications \
 
 
 %changelog
+* Sat Dec 26 2026 Sérgio Basto <sergio@serjux.com> - 2.7.0-1
+- Update kodos to 2.7.0
+
 * Fri Dec 25 2026 Sérgio Basto <sergio@serjux.com> - 2.6.3-1
 - Update kodos to 2.6.3
 

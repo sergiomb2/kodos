@@ -1,10 +1,11 @@
 
-all: *.py
-	$(MAKE) $$(echo *ui | sed -e 's/ui/py/g')
+UI_FILES = $(wildcard *.ui)
+
+all: $(UI_FILES:.ui=.py)
 
 clean:
 	$(RM) -vf *BA.py
 	$(RM) -vf *.pyc
 
 %.py: %.ui
-	pyuic5 --from-imports -o $*.py $<
+	pyuic6 -o $*.py $<

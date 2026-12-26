@@ -3,8 +3,8 @@
 
 import logging
 
-from PyQt5.QtCore import pyqtSignal, QSettings
-from PyQt5.QtWidgets import QDialog, QFontDialog
+from PyQt6.QtCore import pyqtSignal, QSettings
+from PyQt6.QtWidgets import QDialog, QFontDialog
 from . import prefsBA
 from . import help
 

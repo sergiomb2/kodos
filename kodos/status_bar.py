@@ -2,9 +2,9 @@
 #  status_bar.py: -*- Python -*-  DESCRIPTIVE TEXT.
 
 from . import tooltip
-from PyQt5.QtCore import QTimer
-from PyQt5.QtGui import QPixmap
-from PyQt5.QtWidgets import QLabel, QProgressBar
+from PyQt6.QtCore import QTimer
+from PyQt6.QtGui import QPixmap
+from PyQt6.QtWidgets import QLabel, QProgressBar
 
 class Status_Bar:
     def __init__(self, parent, progress_bar=False, message=''):

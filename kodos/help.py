@@ -3,8 +3,9 @@
 
 import os
 
-from PyQt5.QtWidgets import QTextBrowser, QMainWindow
-from PyQt5.QtCore import QUrl
+from PyQt6.QtWidgets import QTextBrowser, QMainWindow
+from PyQt6.QtGui import QTextDocument
+from PyQt6.QtCore import QUrl
 
 from . import util
 from . import helpBA
@@ -13,25 +14,23 @@ class textbrowser(QTextBrowser):
     # reimplemented textbrowser that filters out external sources
     # future: launch web browser
     def __init__(self, parent=None, name=None, basePath=None):
-        self.parent = parent
-        self.basePath = os.path.dirname(basePath)
-        QTextBrowser.__init__(self)
+        super().__init__(parent)
+        self.setSearchPaths([os.path.dirname(basePath)])
 
 
-    def setSource(self, src):
+    def doSetSource(self, src, type=QTextDocument.ResourceType.UnknownResource):
         s = src.toString()
-        if s[:7] == 'http://':
+        if s.startswith(('http://', 'https://')):
             util.launch_browser(s)
             return
 
-        QTextBrowser.setSource(self, QUrl(os.path.join(self.basePath, s)))
+        QTextBrowser.doSetSource(self, QUrl(s), type)
 
 
 class Help(QMainWindow, helpBA.Ui_HelpBA):
     def __init__(self, parent, filename):
         super(Help, self).__init__(parent=parent)
         self.setupUi(self)
-        self.parent = parent
 
         self.setGeometry(100, 50, 800, 600)
 
@@ -39,7 +38,7 @@ class Help(QMainWindow, helpBA.Ui_HelpBA):
         self.textBrowser = textbrowser(self, basePath=absPath)
 
         self.setCentralWidget(self.textBrowser)
-        self.textBrowser.setSource(QUrl(absPath))
+        self.textBrowser.doSetSource(QUrl(absPath))
 
         self.fwdAvailable = 0
         self.show()

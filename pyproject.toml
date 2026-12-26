@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kodos"
-version = "2.6.3"
+version = "2.7.0"
 description = "Kodos is a visual regular expression editor"
 authors = [
     { name = "Phil Schwartz", email = "phil_schwartz@users.sourceforge.net" }

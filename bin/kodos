@@ -1,15 +1,13 @@
 #!/usr/bin/python3
-# -*- coding: utf-8 -*-
 #  kodos.py: -*- Python -*-  DESCRIPTIVE TEXT.
 
-import sys
-import os
 import logging
 import optparse
+import os
+import sys
 
 try:
-    from PyQt5 import QtWidgets
-    from PyQt5 import QtCore
+    from PyQt6 import QtCore, QtWidgets
 except:
     sys.exit("""Could not locate the PyQt module.  Please make sure that
 you have installed PyQt for the version of Python that you are running.""")
@@ -47,7 +45,7 @@ qApp.setOrganizationDomain("kodos.sourceforge.net")
 if options.locale != 'en':
     localefile = "kodos_%s.qm" % (options.locale or QtCore.QTextCodec.locale())
     localepath = findFile(os.path.join("translations", localefile))
-    log.debug('locale changed to: %s, file: %s, path: %s' % (locale,
+    log.debug('locale changed to: %s, file: %s, path: %s' % (options.locale,
                                                              localefile,
                                                              localepath))
 
@@ -57,4 +55,4 @@ if options.locale != 'en':
 
 kodos = Kodos(qApp, options.filename)
 kodos.show()
-sys.exit(qApp.exec_())
+sys.exit(qApp.exec())

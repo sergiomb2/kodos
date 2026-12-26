@@ -2,8 +2,8 @@
 
 import logging
 
-from PyQt5.QtGui import QIcon, QPixmap
-from PyQt5.QtCore import QSettings
+from PyQt6.QtGui import QIcon, QPixmap
+from PyQt6.QtCore import QSettings
 
 MAX_SIZE = 50 # max number of files to retain
 

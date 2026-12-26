@@ -2,14 +2,22 @@
 
 import os
 import re
-import types
 import signal
 import pickle
 import logging
 
-from PyQt5 import Qt, QtCore
-from PyQt5.QtWidgets import QMainWindow, QDialog
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QMainWindow, QDialog
+from PyQt6.QtGui import QColor
+from PyQt6.QtGui import QPixmap
+from PyQt6.QtGui import QPalette
+from PyQt6.QtCore import QSettings
+from PyQt6.QtWidgets import QFileDialog
+from PyQt6.QtGui import QBrush
+from PyQt6.QtWidgets import QTableWidgetItem
+from PyQt6.QtWidgets import QMessageBox
 
+from . import kodos_rc
 from . import kodosBA
 from . import util
 from . import about
@@ -44,8 +52,8 @@ STATE_EDITED   = 1
 GEO = "kodos_geometry"
 
 # colors for normal & examination mode
-QCOLOR_WHITE  = QtCore.Qt.white         # normal
-QCOLOR_YELLOW = Qt.QColor(255,255,127)  # examine
+QCOLOR_WHITE  = Qt.GlobalColor.white         # normal
+QCOLOR_YELLOW = QColor(255,255,127)  # examine
 
 try:
     signal.SIGALRM
@@ -97,10 +105,10 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
         self.MSG_FAIL   = self.tr("Pattern does not match")
 
 
-        self.statusPixmapsDict = {  MATCH_NA: Qt.QPixmap(":images/yellow.png"),
-                                    MATCH_OK: Qt.QPixmap(":images/green.png"),
-                                    MATCH_FAIL: Qt.QPixmap(":images/red.png"),
-                                    MATCH_PAUSED: Qt.QPixmap(":images/pause.png"),
+        self.statusPixmapsDict = {  MATCH_NA: QPixmap(":images/yellow.png"),
+                                    MATCH_OK: QPixmap(":images/green.png"),
+                                    MATCH_FAIL: QPixmap(":images/red.png"),
+                                    MATCH_PAUSED: QPixmap(":images/pause.png"),
                                 }
 
 
@@ -137,7 +145,7 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
 
 
     def checkIfNewUser(self):
-        s = Qt.QSettings()
+        s = QSettings()
         if s.value('New User', "true") != "false":
             self.newuserdialog = NewUserDialog()
             self.newuserdialog.show()
@@ -254,8 +262,8 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
 
 
     def __refresh_regex_widget(self, base_qcolor, regex):
-        pal = Qt.QPalette()
-        pal.setColor(pal.Base, base_qcolor)
+        pal = QPalette()
+        pal.setColor(pal.ColorRole.Base, base_qcolor)
         self.regexMultiLineEdit.setPalette(pal)
 
         self.regexMultiLineEdit.blockSignals(1)
@@ -324,8 +332,8 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
         self.groupTable.setRowCount(rows)
         row = 0
         for t in tuples:
-            self.groupTable.setItem(row, 0, Qt.QTableWidgetItem(t[1]))
-            self.groupTable.setItem(row, 1, Qt.QTableWidgetItem(t[2]))
+            self.groupTable.setItem(row, 0, QTableWidgetItem(t[1]))
+            self.groupTable.setItem(row, 1, QTableWidgetItem(t[2]))
             row += 1
 
 
@@ -384,7 +392,7 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
     def colorize_strings(self, strings, widget, cursorOffset=0):
         widget.clear()
 
-        colors = (Qt.QBrush(Qt.QColor(QtCore.Qt.black)), Qt.QBrush(Qt.QColor(QtCore.Qt.blue)) )
+        colors = (QBrush(QColor(Qt.GlobalColor.black)), QBrush(QColor(Qt.GlobalColor.blue)) )
         cur = widget.textCursor()
         format = cur.charFormat()
 
@@ -668,7 +676,7 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
 
 
     def importFile(self):
-        filename, _filter = Qt.QFileDialog.getOpenFileName(self,
+        filename, _filter = QFileDialog.getOpenFileName(self,
                                          self.tr("Import File"),
                                          self.filename,
                                          self.tr("All (*)"))
@@ -696,7 +704,7 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
         filename = self.filename
         if filename == None:
             filename = ""
-        filename, _filter = Qt.QFileDialog.getOpenFileName(self,
+        filename, _filter = QFileDialog.getOpenFileName(self,
                                          self.tr("Open Kodos File"),
                                          filename,
                                          self.tr("Kodos file (*.kds);;All (*)"))
@@ -756,15 +764,15 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
         filename = self.filename
         if filename == None:
             filename = ""
-        filedialog = Qt.QFileDialog(self,
+        filedialog = QFileDialog(self,
                                  self.tr("Save Kodos File"),
                                  filename,
                                  "Kodos file (*.kds);;All (*)")
-        filedialog.setAcceptMode(Qt.QFileDialog.AcceptSave)
+        filedialog.setAcceptMode(QFileDialog.AcceptSave)
         filedialog.setDefaultSuffix("kds")
-        ok = filedialog.exec_()
+        ok = filedialog.exec()
 
-        if ok == Qt.QDialog.Rejected:
+        if ok == Qt.QDialog.DialogCode.Rejected:
             self.updateStatus(self.tr("No file selected to save"), -1, 5, True)
             return
 
@@ -827,17 +835,17 @@ class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
         if self.editstate == STATE_EDITED:
             message = self.tr("You have made changes. Would you like to save them before continuing?")
 
-            prompt = Qt.QMessageBox.warning(None,
+            prompt = QMessageBox.warning(None,
                                          self.tr("Save changes?"),
                                          message,
-                                         Qt.QMessageBox.Save |
-                                         Qt.QMessageBox.Cancel |
-                                         Qt.QMessageBox.Discard)
+                                         QMessageBox.StandardButton.Save |
+                                         QMessageBox.StandardButton.Cancel |
+                                         QMessageBox.StandardButton.Discard)
 
-            if prompt == Qt.QMessageBox.Cancel:
+            if prompt == QMessageBox.StandardButton.Cancel:
                 return False
 
-            if prompt == Qt.QMessageBox.Save:
+            if prompt == QMessageBox.StandardButton.Save:
                 self.fileSave()
                 if not self.filename: self.checkEditState()
 

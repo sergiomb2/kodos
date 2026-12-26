@@ -1,27 +1,32 @@
 # -*- coding: utf-8 -*-
 #  tooltip.py: -*- Python -*-  DESCRIPTIVE TEXT.
 
-from PyQt5 import Qt, QtCore
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QLabel
+from PyQt6.QtWidgets import QFrame
+from PyQt6.QtGui import QPalette
+from PyQt6.QtGui import QColor
+from PyQt6.QtCore import QEvent
 
-class Tooltip(Qt.QLabel):
+class Tooltip(QLabel):
     def __init__(self, text, bgcolor="#ffd700",fgcolor="#000000",delay=1000):
         self.delay = delay
-        Qt.QLabel.__init__(self, None, QtCore.Qt.WindowStaysOnTopHint
-                        | QtCore.Qt.FramelessWindowHint
-                        | QtCore.Qt.Tool)
+        QLabel.__init__(self, None, Qt.WindowType.WindowStaysOnTopHint
+                        | Qt.WindowType.FramelessWindowHint
+                        | Qt.WindowType.Tool)
         self.setMargin(1)
         self.setIndent(0)
-        self.setFrameStyle(Qt.QFrame.Plain | Qt.QFrame.Box)
+        self.setFrameStyle(QFrame.Shadow.Plain | QFrame.Shape.Box)
         self.setLineWidth(1)
         self.setText(text)
         self.adjustSize()
 
         # set the pallete...
-        pal = Qt.QPalette()
-        pal.setColor(Qt.QPalette.Active, Qt.QPalette.Window, Qt.QColor(bgcolor))
-        pal.setColor(Qt.QPalette.Active, Qt.QPalette.WindowText, Qt.QColor(fgcolor))
-        pal.setColor(Qt.QPalette.Inactive, Qt.QPalette.Window, Qt.QColor(bgcolor))
-        pal.setColor(Qt.QPalette.Inactive, Qt.QPalette.WindowText, Qt.QColor(fgcolor))
+        pal = QPalette()
+        pal.setColor(QPalette.ColorGroup.Active, QPalette.ColorRole.Window, QColor(bgcolor))
+        pal.setColor(QPalette.ColorGroup.Active, QPalette.ColorRole.WindowText, QColor(fgcolor))
+        pal.setColor(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Window, QColor(bgcolor))
+        pal.setColor(QPalette.ColorGroup.Inactive, QPalette.ColorRole.WindowText, QColor(fgcolor))
         self.setPalette(pal)
 
         self.enter_timer_id = None
@@ -65,11 +70,11 @@ class Tooltip(Qt.QLabel):
 
     def eventFilter(self, obj, ev):
         type = ev.type()
-        if type == Qt.QEvent.Enter:
+        if type == QEvent.Type.Enter:
             self.killCustomTimers()
             self.enter_timer_id = self.startTimer(self.delay)
             self.event_widget = obj
-        elif type == Qt.QEvent.Leave:
+        elif type == QEvent.Type.Leave:
             self.killCustomTimers()
             self.leave_timer_id = self.startTimer(self.delay)
             self.event_widget = None

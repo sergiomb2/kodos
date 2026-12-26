@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 #  reference.py: -*- Python -*-  DESCRIPTIVE TEXT.
 
-from PyQt5.QtWidgets import QMainWindow
-from PyQt5.QtCore import pyqtSignal
+from PyQt6.QtWidgets import QMainWindow
+from PyQt6.QtCore import pyqtSignal
 from . import referenceBA
 from .util import kodos_toolbar_logo, restoreWindowSettings, saveWindowSettings
 
