@@ -17,8 +17,8 @@
    <string>Kodos Help</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="../kodos.qrc">
-    <normaloff>:/images/kodos_icon.png</normaloff>:/images/kodos_icon.png</iconset>
+   <iconset>
+    <normaloff>images:kodos_icon.png</normaloff>images:kodos_icon.png</iconset>
   </property>
   <widget class="QWidget" name="widget"/>
   <widget class="QToolBar" name="toolBar">
@@ -57,8 +57,8 @@
   </widget>
   <action name="fileHomeAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/go-home.png</normaloff>:/images/go-home.png</iconset>
+    <iconset>
+     <normaloff>images:go-home.png</normaloff>images:go-home.png</iconset>
    </property>
    <property name="text">
     <string>Home</string>
@@ -75,8 +75,8 @@
   </action>
   <action name="fileBackAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/go-previous.png</normaloff>:/images/go-previous.png</iconset>
+    <iconset>
+     <normaloff>images:go-previous.png</normaloff>images:go-previous.png</iconset>
    </property>
    <property name="text">
     <string>Back</string>
@@ -93,8 +93,8 @@
   </action>
   <action name="fileForwardAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/go-next.png</normaloff>:/images/go-next.png</iconset>
+    <iconset>
+     <normaloff>images:go-next.png</normaloff>images:go-next.png</iconset>
    </property>
    <property name="text">
     <string>Forward</string>

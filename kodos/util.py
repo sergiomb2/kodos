@@ -37,7 +37,7 @@ def kodos_toolbar_logo(toolbar):
     blanklabel.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
 
     logolabel = QLabel("kodos_logo")
-    logolabel.setPixmap(QPixmap(":/images/kodos_icon.png"))
+    logolabel.setPixmap(QPixmap("images:kodos_icon.png"))
 
     toolbar.addWidget(blanklabel)
     toolbar.addWidget(logolabel)

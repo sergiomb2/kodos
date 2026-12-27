@@ -14,8 +14,8 @@
    <string>Kodos - Regex Library</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="../kodos.qrc">
-    <normaloff>:/images/kodos_icon.png</normaloff>:/images/kodos_icon.png</iconset>
+   <iconset>
+    <normaloff>images:kodos_icon.png</normaloff>images:kodos_icon.png</iconset>
   </property>
   <widget class="QWidget" name="widget">
    <layout class="QGridLayout">
@@ -122,8 +122,8 @@
   </widget>
   <action name="editPasteAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-paste.png</normaloff>:/images/edit-paste.png</iconset>
+    <iconset>
+     <normaloff>images:edit-paste.png</normaloff>images:edit-paste.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Paste Example Into Kodos</string>
@@ -143,8 +143,8 @@
   </action>
   <action name="helpHelpAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/help.png</normaloff>:/images/help.png</iconset>
+    <iconset>
+     <normaloff>images:help.png</normaloff>images:help.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Help</string>

@@ -504,7 +504,7 @@
    <item row="1" column="0">
     <widget class="QLabel" name="PixmapLabel1">
      <property name="pixmap">
-      <pixmap resource="../kodos.qrc">:/images/kodos.png</pixmap>
+      <pixmap>images:kodos.png</pixmap>
      </property>
      <property name="scaledContents">
       <bool>false</bool>

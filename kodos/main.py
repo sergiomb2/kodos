@@ -7,6 +7,7 @@ import pickle
 import logging
 
 from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QDir
 from PyQt6.QtWidgets import QMainWindow, QDialog
 from PyQt6.QtGui import QColor
 from PyQt6.QtGui import QPixmap
@@ -17,7 +18,6 @@ from PyQt6.QtGui import QBrush
 from PyQt6.QtWidgets import QTableWidgetItem
 from PyQt6.QtWidgets import QMessageBox
 
-from . import kodos_rc
 from . import kodosBA
 from . import util
 from . import about
@@ -76,6 +76,7 @@ class NewUserDialog(QDialog, newUserDialogBA.Ui_NewUserDialog):
 class Kodos(QMainWindow, kodosBA.Ui_KodosBA):
     def __init__(self, qApp, filename):
         super(Kodos,self).__init__()
+        QDir.addSearchPath("images", "/usr/share/kodos/images")
         self.setupUi(self)
 
         self.log = logging.getLogger('kodos.main')

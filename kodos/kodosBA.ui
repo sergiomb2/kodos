@@ -14,8 +14,8 @@
    <string>Kodos - The Python Regex Debugger</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="../kodos.qrc">
-    <normaloff>:/images/kodos_icon.png</normaloff>:/images/kodos_icon.png</iconset>
+   <iconset>
+    <normaloff>images:kodos_icon.png</normaloff>images:kodos_icon.png</iconset>
   </property>
   <property name="windowIconText">
    <string>Kodos</string>
@@ -416,8 +416,8 @@ database. New in Python version 2.0.</string>
   </widget>
   <action name="fileNewAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/document-new.png</normaloff>:/images/document-new.png</iconset>
+    <iconset>
+     <normaloff>images:document-new.png</normaloff>images:document-new.png</iconset>
    </property>
    <property name="text">
     <string>&amp;New</string>
@@ -434,8 +434,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="fileOpenAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/document-open.png</normaloff>:/images/document-open.png</iconset>
+    <iconset>
+     <normaloff>images:document-open.png</normaloff>images:document-open.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Open...</string>
@@ -449,8 +449,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="fileSaveAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/document-save.png</normaloff>:/images/document-save.png</iconset>
+    <iconset>
+     <normaloff>images:document-save.png</normaloff>images:document-save.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Save</string>
@@ -467,8 +467,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="fileSaveAsAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/document-save-as.png</normaloff>:/images/document-save-as.png</iconset>
+    <iconset>
+     <normaloff>images:document-save-as.png</normaloff>images:document-save-as.png</iconset>
    </property>
    <property name="text">
     <string>Save &amp;As...</string>
@@ -499,8 +499,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="editUndoAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-undo.png</normaloff>:/images/edit-undo.png</iconset>
+    <iconset>
+     <normaloff>images:edit-undo.png</normaloff>images:edit-undo.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Undo</string>
@@ -514,8 +514,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="editRedoAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-redo.png</normaloff>:/images/edit-redo.png</iconset>
+    <iconset>
+     <normaloff>images:edit-redo.png</normaloff>images:edit-redo.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Redo</string>
@@ -529,8 +529,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="editCutAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-cut.png</normaloff>:/images/edit-cut.png</iconset>
+    <iconset>
+     <normaloff>images:edit-cut.png</normaloff>images:edit-cut.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Cut</string>
@@ -544,8 +544,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="editCopyAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-copy.png</normaloff>:/images/edit-copy.png</iconset>
+    <iconset>
+     <normaloff>images:edit-copy.png</normaloff>images:edit-copy.png</iconset>
    </property>
    <property name="text">
     <string>C&amp;opy</string>
@@ -559,8 +559,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="editPasteAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-paste.png</normaloff>:/images/edit-paste.png</iconset>
+    <iconset>
+     <normaloff>images:edit-paste.png</normaloff>images:edit-paste.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Paste</string>
@@ -577,8 +577,8 @@ database. New in Python version 2.0.</string>
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/page-zoom.png</normaloff>:/images/page-zoom.png</iconset>
+    <iconset>
+     <normaloff>images:page-zoom.png</normaloff>images:page-zoom.png</iconset>
    </property>
    <property name="text">
     <string>E&amp;xamine Regex</string>
@@ -645,8 +645,8 @@ database. New in Python version 2.0.</string>
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/media-playback-pause.png</normaloff>:/images/media-playback-pause.png</iconset>
+    <iconset>
+     <normaloff>images:media-playback-pause.png</normaloff>images:media-playback-pause.png</iconset>
    </property>
    <property name="text">
     <string>Pause Processing</string>
@@ -668,8 +668,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="helpHelpAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/help.png</normaloff>:/images/help.png</iconset>
+    <iconset>
+     <normaloff>images:help.png</normaloff>images:help.png</iconset>
    </property>
    <property name="text">
     <string>Help</string>
@@ -697,8 +697,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="helpRegexReferenceAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/book.png</normaloff>:/images/book.png</iconset>
+    <iconset>
+     <normaloff>images:book.png</normaloff>images:book.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Regex Reference Guide</string>
@@ -715,8 +715,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="helpVisitWebsiteAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/kodos_icon.png</normaloff>:/images/kodos_icon.png</iconset>
+    <iconset>
+     <normaloff>images:kodos_icon.png</normaloff>images:kodos_icon.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Visit Kodos Website</string>
@@ -792,8 +792,8 @@ database. New in Python version 2.0.</string>
   </action>
   <action name="helpRegexLibAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/library.png</normaloff>:/images/library.png</iconset>
+    <iconset>
+     <normaloff>images:library.png</normaloff>images:library.png</iconset>
    </property>
    <property name="text">
     <string>Regex &amp;Library</string>

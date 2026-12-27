@@ -13,7 +13,6 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  desktop-file-utils
 BuildRequires:  python3-pyqt6-devel
-BuildRequires:  qt6-qtbase-devel
 
 Requires:       python3-pyqt6
 

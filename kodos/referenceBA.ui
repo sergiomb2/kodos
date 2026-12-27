@@ -14,8 +14,8 @@
    <string>Kodos - Regex Reference Guide</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="../kodos.qrc">
-    <normaloff>:/images/kodos_icon.png</normaloff>:/images/kodos_icon.png</iconset>
+   <iconset>
+    <normaloff>images:kodos_icon.png</normaloff>images:kodos_icon.png</iconset>
   </property>
   <widget class="QWidget" name="widget">
    <layout class="QGridLayout">
@@ -452,8 +452,8 @@
   </action>
   <action name="fileExitAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/dialog-close.png</normaloff>:/images/dialog-close.png</iconset>
+    <iconset>
+     <normaloff>images:dialog-close.png</normaloff>images:dialog-close.png</iconset>
    </property>
    <property name="text">
     <string>E&amp;xit</string>
@@ -539,8 +539,8 @@
   </action>
   <action name="editPasteAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/edit-paste.png</normaloff>:/images/edit-paste.png</iconset>
+    <iconset>
+     <normaloff>images:edit-paste.png</normaloff>images:edit-paste.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Paste</string>
@@ -614,8 +614,8 @@
   </action>
   <action name="helpAction">
    <property name="icon">
-    <iconset resource="../kodos.qrc">
-     <normaloff>:/images/help.png</normaloff>:/images/help.png</iconset>
+    <iconset>
+     <normaloff>images:help.png</normaloff>images:help.png</iconset>
    </property>
    <property name="text">
     <string>&amp;Help</string>
