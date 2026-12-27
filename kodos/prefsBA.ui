@@ -22,7 +22,7 @@
      <x>11</x>
      <y>6</y>
      <width>519</width>
-     <height>158</height>
+     <height>162</height>
     </rect>
    </property>
    <layout class="QVBoxLayout">
@@ -103,10 +103,10 @@
       <item row="2" column="2">
        <spacer name="Spacer1_2">
         <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+         <enum>Qt::Orientation::Horizontal</enum>
         </property>
         <property name="sizeType">
-         <enum>QSizePolicy::Expanding</enum>
+         <enum>QSizePolicy::Policy::Expanding</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
@@ -148,10 +148,10 @@
       <item>
        <spacer name="Horizontal Spacing2">
         <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+         <enum>Qt::Orientation::Horizontal</enum>
         </property>
         <property name="sizeType">
-         <enum>QSizePolicy::Expanding</enum>
+         <enum>QSizePolicy::Policy::Expanding</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
@@ -306,4 +306,10 @@
    </hints>
   </connection>
  </connections>
+ <slots>
+  <slot>font_slot()</slot>
+  <slot>help_slot()</slot>
+  <slot>apply_slot()</slot>
+  <slot>match_font_slot()</slot>
+ </slots>
 </ui>

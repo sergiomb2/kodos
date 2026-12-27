@@ -34,14 +34,6 @@
    <addaction name="fileHomeAction"/>
   </widget>
   <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>840</width>
-     <height>30</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="fileMenu">
     <property name="title">
      <string>&amp;File</string>
@@ -194,4 +186,10 @@
    </hints>
   </connection>
  </connections>
+ <slots>
+  <slot>exitSlot()</slot>
+  <slot>backSlot()</slot>
+  <slot>forwardSlot()</slot>
+  <slot>homeSlot()</slot>
+ </slots>
 </ui>
